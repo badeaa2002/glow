@@ -21,9 +21,9 @@
                         <td>{{ user.email }}</td>
                         <td>
                             @if (editingUserId === user.id) {
-                            <select [value]="selectedRole" (change)="selectedRole = +$any($event.target).value">
-                                <option [value]="Role.Manager">Manager</option>
-                                <option [value]="Role.User">User</option>
+                            <select id="role" name="role" [(ngModel)]="selectedRole">
+                                <option [ngValue]="Role.Manager">Manager</option>
+                                <option [ngValue]="Role.User">User</option>
                             </select>
                             } @else {
                             <span class="role">{{ getRoleName(user.role) }}</span>
