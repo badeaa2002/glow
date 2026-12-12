@@ -1,0 +1,19 @@
+<nav>
+    <div class="logo">
+        <img src="/images/logo.png" alt="Glow Logo">
+    </div>
+    <ul>
+        <li><a routerLink="/home">Home</a></li>
+        <li><a routerLink="/categories">Categories</a></li>
+        <li><a routerLink="/contact">Contact</a></li>
+        @if (currentUser()?.role === Role.Admin) {
+        <a routerLink="/admin">Admin</a>
+        }
+        <li><a routerLink="/cart"><i class="fa-solid fa-bag-shopping"></i></a></li>
+    </ul>
+    @if (currentUser()) {
+    <button (click)="onLogout()">Logout</button>
+    } @else {
+    <button><a class="login-anchor" routerLink="/login">Login</a></button>
+    }
+</nav>

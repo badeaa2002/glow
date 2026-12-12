@@ -1,0 +1,65 @@
+@if (
+  currentUser()?.role === Role.Admin ||
+  currentUser()?.role === Role.Manager
+) {
+  <div class="add-product-button">
+    <button (click)="showAddProduct.set(true)">
+      ADD PRODUCT
+    </button>
+  </div>
+}
+
+@if (showAddProduct()) {
+  <app-add-new-product
+    (close)="showAddProduct.set(false)"
+  />
+}
+
+<div class="products-container">
+  <!-- Skin -->
+  <section class="category-section">
+    <h2>Skin</h2>
+    <div class="category-products">
+      @for (product of displayedSkinProducts(); track product.id) {
+      <app-products [product]="product" [showDeleteButton]="true" /> }
+    </div>
+    <div class="pagination-wrapper">
+      <ngb-pagination [collectionSize]="skinProducts().length" [pageSize]="pageSize" [page]="skinPage()"
+        (pageChange)="skinPage.set($event)">
+      </ngb-pagination>
+    </div>
+  </section>
+
+
+  <!-- Hair -->
+  <section class="category-section">
+    <h2>Hair</h2>
+    <div class="category-products">
+      @for (product of displayedHairProducts(); track product.id) {
+      <app-products [product]="product" [showDeleteButton]="true" />
+      }
+    </div>
+    <div class="pagination-wrapper">
+      <ngb-pagination [collectionSize]="hairProducts().length" [pageSize]="pageSize" [page]="hairPage()"
+        (pageChange)="hairPage.set($event)">
+      </ngb-pagination>
+    </div>
+  </section>
+
+
+  <!-- Makeup -->
+  <section class="category-section">
+    <h2>Makeup</h2>
+    <div class="category-products">
+      @for (product of displayedMakeupProducts(); track product.id) {
+      <app-products [product]="product" [showDeleteButton]="true" />
+      }
+    </div>
+    <div class="pagination-wrapper">
+      <ngb-pagination [collectionSize]="makeupProducts().length" [pageSize]="pageSize" [page]="makeupPage()"
+        (pageChange)="makeupPage.set($event)">
+      </ngb-pagination>
+    </div>
+  </section>
+
+</div>

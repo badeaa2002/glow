@@ -1,0 +1,53 @@
+<main class="admin-page">
+    <section class="user-management">
+        <div class="header">
+            <div>
+                <h1>User Management</h1>
+            </div>
+            <span class="user-count">{{ users().length }} Users</span>
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Email</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (user of users(); track user.id) {
+                    <tr>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            @if (editingUserId === user.id) {
+                            <select [value]="selectedRole" (change)="selectedRole = +$any($event.target).value">
+                                <option [value]="Role.Manager">Manager</option>
+                                <option [value]="Role.User">User</option>
+                            </select>
+                            } @else {
+                            <span class="role">{{ getRoleName(user.role) }}</span>
+                            }
+                        </td>
+                        <td>
+                            @if (editingUserId === user.id) {
+                            <button class="save-btn" (click)="saveRole(user.id)">
+                                Save
+                            </button>
+                            <button class="cancel-btn" (click)="cancelEdit()">
+                                Cancel
+                            </button>
+                            } @else {
+                            <button class="edit-btn" (click)="editUser(user.id, user.role)">
+                                Edit
+                            </button>
+                            }
+                        </td>
+                    </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    </section>
+</main>

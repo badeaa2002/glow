@@ -1,0 +1,45 @@
+<section>
+    <div class="hero-content">
+        <span class="hero-subtitle">
+            DISCOVER YOUR NATURAL GLOW
+        </span>
+
+        <h1>
+            Your <span>Beauty,</span><br>
+            All in One Place.
+        </h1>
+
+        <p>
+            Discover your favorite skincare, haircare
+            and beauty essentials, all in one place.
+            Find everything you need to feel confident
+            and glow every day.
+        </p>
+
+        <div class="hero-note">
+            BEAUTY • CARE • CONFIDENCE
+        </div>
+
+        <button routerLink="/categories">
+            Shop Now
+            <i class="fa-solid fa-arrow-right"></i>
+        </button>
+    </div>
+</section>
+
+
+<main>
+    <div class="products-container">
+        @for (product of displayedProducts(); track product.id) {
+        <app-products [product]="product" />
+        }
+
+    </div>
+    <!-- Pagination -->
+    <div class="pagination-wrapper">
+        <ngb-pagination [collectionSize]="products().length" [pageSize]="pageSize" [page]="currentPage()"
+            (pageChange)="onPageChange($event)">
+        </ngb-pagination>
+    </div>
+
+</main>

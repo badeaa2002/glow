@@ -1,0 +1,13 @@
+<div>
+    <img src="/images/logo.png" alt="Glow Logo" class="logo">
+    <h1>Login</h1>
+    <form (ngSubmit)="onSubmit()">
+        <label>Email:</label>
+        <input type="email" name="email" [(ngModel)]="email" required>
+        <label>Password:</label>
+        <input type="password" name="password" [(ngModel)]="password" required>
+        <button type="submit">Login</button>
+
+    </form>
+    <p>Don't have an account? <a routerLink="/register">Sign up</a></p>
+</div>
