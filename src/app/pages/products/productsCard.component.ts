@@ -3,9 +3,10 @@ import { Product } from './product.model';
 import { Role } from '../../shared/users/users.model';
 import { AuthenticationService } from '../../shared/users/auth.service';
 import { ProductService } from '../products.service';
+import { CurrencyPipe } from '@angular/common';
 
 @Component({
-  imports: [],
+  imports: [CurrencyPipe],
   selector: 'app-products',
   styleUrl: './productsCard.component.scss',
   templateUrl: './productsCard.component.html',
