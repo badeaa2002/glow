@@ -1,18 +1,17 @@
-
 import { Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
-import { ProductService } from '../../shared/products/products.service';
-import { ProductsComponent } from '../../shared/products/products.component';
+import { ProductService } from '../products.service';
+import { ProductsComponent } from '../../shared/products/productsCard.component';
 import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { AuthenticationService } from '../../shared/users/auth.service';
 import { Role } from '../../shared/users/users.model';
-import { AddNewProduct } from '../../shared/products/add-new-product/add-new-product.component';
+import { AddNewProduct } from './add-new-product/add-new-product.component';
 
 @Component({
   imports: [ProductsComponent, NgbPagination, AddNewProduct],
   selector: 'app-categories',
   styleUrl: './categories.component.scss',
   templateUrl: './categories.component.html',
-   encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
 })
 export class CategoriesComponent {
   private productService = inject(ProductService);
@@ -34,16 +33,12 @@ export class CategoriesComponent {
   makeupPage = signal(1);
 
   // Filter products by category
-  skinProducts = computed(() =>
-    this.products().filter(product => product.category === 'skin')
-  );
+  skinProducts = computed(() => this.products().filter((product) => product.category === 'skin'));
 
-  hairProducts = computed(() =>
-    this.products().filter(product => product.category === 'hair')
-  );
+  hairProducts = computed(() => this.products().filter((product) => product.category === 'hair'));
 
   makeupProducts = computed(() =>
-    this.products().filter(product => product.category === 'makeup')
+    this.products().filter((product) => product.category === 'makeup'),
   );
 
   // Pagination for Skin
@@ -63,5 +58,4 @@ export class CategoriesComponent {
     const start = (this.makeupPage() - 1) * this.pageSize;
     return this.makeupProducts().slice(start, start + this.pageSize);
   });
-
 }

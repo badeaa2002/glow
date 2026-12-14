@@ -1,7 +1,6 @@
-
 import { Component, computed, inject, signal } from '@angular/core';
-import { ProductsComponent } from '../../shared/products/products.component';
-import { ProductService } from '../../shared/products/products.service';
+import { ProductsComponent } from '../../shared/products/productsCard.component';
+import { ProductService } from '../products.service';
 import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -11,7 +10,7 @@ import { RouterLink } from '@angular/router';
   imports: [ProductsComponent, NgbPagination, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
-  encapsulation: ViewEncapsulation.None
+  encapsulation: ViewEncapsulation.None,
 })
 export class HomeComponent {
   private productService = inject(ProductService);
@@ -24,10 +23,7 @@ export class HomeComponent {
   displayedProducts = computed(() => {
     const start = (this.currentPage() - 1) * this.pageSize;
 
-    return this.products().slice(
-      start,
-      start + this.pageSize
-    );
+    return this.products().slice(start, start + this.pageSize);
   });
 
   onPageChange(page: number) {

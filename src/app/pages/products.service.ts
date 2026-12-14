@@ -1,6 +1,6 @@
-import { type Newproduct, type Product } from './product.model';
+import { type Newproduct, type Product } from '../shared/products/product.model';
 import { Injectable, signal } from '@angular/core';
-import { products } from './dummyData';
+import { products } from '../shared/products/dummyData';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {

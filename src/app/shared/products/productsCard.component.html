@@ -1,0 +1,23 @@
+<div class="products-container">
+   @for (product of ['products']; track product.id) {
+    <div class="product-card">
+      <img [src]="product.image" [alt]="product.name">
+
+      <div class="product-info">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description }}</p>
+        <span>{{ product.price }}$</span>
+
+        @if (
+          showDeleteButton() &&
+          (currentUser()?.role === Role.Admin ||
+           currentUser()?.role === Role.Manager)
+        ) {
+          <button class="delete-btn" (click)="onDelete(product.id)">
+            Delete
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

@@ -1,5 +1,5 @@
 import { Component, inject, output, signal } from '@angular/core';
-import { ProductService } from '../products.service';
+import { ProductService } from '../../products.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({

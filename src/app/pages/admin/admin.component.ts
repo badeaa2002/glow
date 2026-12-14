@@ -1,4 +1,3 @@
-
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { UserService } from '../../shared/users/user.service';
@@ -8,10 +7,9 @@ import { Role } from '../../shared/users/users.model';
   selector: 'app-admin',
   imports: [FormsModule],
   templateUrl: './admin.component.html',
-  styleUrl: './admin.component.scss'
+  styleUrl: './admin.component.scss',
 })
 export class AdminComponent {
-
   private userService = inject(UserService);
 
   users = this.userService.getUsers();
