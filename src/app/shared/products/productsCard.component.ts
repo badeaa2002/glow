@@ -1,4 +1,5 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input,Signal,signal } from '@angular/core';
+import { Product } from './product.model';
 import { Role } from '../users/users.model';
 import { AuthenticationService } from '../users/auth.service';
 import { ProductService } from '../../pages/products.service';
@@ -6,7 +7,7 @@ import { ProductService } from '../../pages/products.service';
   imports: [],
   selector: 'app-products',
   styleUrl: './productsCard.component.scss',
-  templateUrl: './productsCard.component.html',
+ templateUrl: './productsCard.component.html',
 })
 export class ProductsComponent {
 
@@ -15,7 +16,7 @@ export class ProductsComponent {
   private productService = inject(ProductService);
   private authService = inject(AuthenticationService);
 
-  products = this.productService.getProducts();
+  products: Signal<Product[]> = this.productService.getProducts();
 
   currentUser = this.authService.currentUser;
   Role = Role;
