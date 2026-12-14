@@ -17,7 +17,7 @@ export class ProductsComponent {
   private productService = inject(ProductService);
   private authService = inject(AuthenticationService);
 
-  products: Signal<Product[]> = this.productService.getProducts();
+  products = input.required<Product[]>();
 
   currentUser = this.authService.currentUser;
   Role = Role;

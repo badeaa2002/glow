@@ -20,8 +20,7 @@
   <section class="category-section">
     <h2>Skin</h2>
     <div class="category-products">
-      @for (product of displayedSkinProducts(); track product.id) {
-      <app-products [product]="product" [showDeleteButton]="true" /> }
+      <app-products [products]="displayedSkinProducts()" [showDeleteButton]="true" /> 
     </div>
     <div class="pagination-wrapper">
       <ngb-pagination [collectionSize]="skinProducts().length" [pageSize]="pageSize" [page]="skinPage()"
@@ -35,9 +34,7 @@
   <section class="category-section">
     <h2>Hair</h2>
     <div class="category-products">
-      @for (product of displayedHairProducts(); track product.id) {
-      <app-products [product]="product" [showDeleteButton]="true" />
-      }
+      <app-products [products]="displayedHairProducts()" [showDeleteButton]="true" />
     </div>
     <div class="pagination-wrapper">
       <ngb-pagination [collectionSize]="hairProducts().length" [pageSize]="pageSize" [page]="hairPage()"
@@ -51,9 +48,7 @@
   <section class="category-section">
     <h2>Makeup</h2>
     <div class="category-products">
-      @for (product of displayedMakeupProducts(); track product.id) {
-      <app-products [product]="product" [showDeleteButton]="true" />
-      }
+      <app-products [products]="displayedMakeupProducts()" [showDeleteButton]="true" />
     </div>
     <div class="pagination-wrapper">
       <ngb-pagination [collectionSize]="makeupProducts().length" [pageSize]="pageSize" [page]="makeupPage()"

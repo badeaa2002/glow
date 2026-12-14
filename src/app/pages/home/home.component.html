@@ -30,10 +30,7 @@
 
 <main>
     <div class="products-container">
-        @for (product of displayedProducts(); track product.id) {
-        <app-products [product]="product" />
-        }
-
+       <app-products [products]="displayedProducts()" />
     </div>
     <!-- Pagination -->
     <div class="pagination-wrapper">
