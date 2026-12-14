@@ -30,13 +30,13 @@
 
 <main>
     <div class="products-container">
-       <app-products [products]="displayedProducts()" />
+        <app-products [products]="displayedProducts()" />
     </div>
     <!-- Pagination -->
     <div class="pagination-wrapper">
-        <ngb-pagination [collectionSize]="products().length" [pageSize]="pageSize" [page]="currentPage()"
-            (pageChange)="onPageChange($event)">
-        </ngb-pagination>
+        <mat-paginator (page)="handlePageEvent($event)" [length]="length()" [pageSize]="pageSize()"
+            [disabled]="disabled()" [hidePageSize]="hidePageSize()" [pageIndex]="currentPage()">
+        </mat-paginator>
     </div>
 
 </main>

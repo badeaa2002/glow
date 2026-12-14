@@ -1,13 +1,13 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { ProductsComponent } from '../products/productsCard.component';
 import { ProductService } from '../products.service';
-import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { ViewEncapsulation } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-home',
-  imports: [ProductsComponent, NgbPagination, RouterLink],
+  imports: [ProductsComponent, MatPaginator, RouterLink],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
   encapsulation: ViewEncapsulation.None,
@@ -17,16 +17,24 @@ export class HomeComponent {
 
   products = this.productService.getProducts();
 
-  currentPage = signal(1);
-  pageSize = 4;
+ length = computed(() => this.products().length);
+pageSize = signal(3);
+currentPage = signal(0);
 
-  displayedProducts = computed(() => {
-    const start = (this.currentPage() - 1) * this.pageSize;
+disabled = signal(false);
+hidePageSize = signal(true);
 
-    return this.products().slice(start, start + this.pageSize);
-  });
+displayedProducts = computed(() => {
+  const start = this.currentPage() * this.pageSize();
 
-  onPageChange(page: number) {
-    this.currentPage.set(page);
-  }
+  return this.products().slice(
+    start,
+    start + this.pageSize()
+  );
+});
+
+handlePageEvent(event: PageEvent) {
+  this.currentPage.set(event.pageIndex);
+  this.pageSize.set(event.pageSize);
+}
 }
