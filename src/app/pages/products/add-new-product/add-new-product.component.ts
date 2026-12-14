@@ -1,5 +1,5 @@
 import { Component, inject, output, signal } from '@angular/core';
-import { ProductService } from '../../../pages/products.service';
+import { ProductService } from '../../products.service';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './add-new-product.component.html',
 })
 export class AddNewProduct {
-   enteredName = signal('');
+  enteredName = signal('');
   enteredDescription = signal('');
   enteredPrice = signal('');
   enteredImage = signal('');

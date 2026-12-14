@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
 import { ProductService } from '../products.service';
-import { ProductsComponent } from '../../shared/products/productsCard.component';
+import { ProductsComponent } from '../products/productsCard.component';
 import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { AuthenticationService } from '../../shared/users/auth.service';
 import { Role } from '../../shared/users/users.model';

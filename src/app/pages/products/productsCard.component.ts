@@ -1,17 +1,16 @@
-import { Component, inject, input,Signal,signal } from '@angular/core';
+import { Component, inject, input, Signal, signal } from '@angular/core';
 import { Product } from './product.model';
-import { Role } from '../users/users.model';
-import { AuthenticationService } from '../users/auth.service';
-import { ProductService } from '../../pages/products.service';
+import { Role } from '../../shared/users/users.model';
+import { AuthenticationService } from '../../shared/users/auth.service';
+import { ProductService } from '../products.service';
 
 @Component({
   imports: [],
   selector: 'app-products',
   styleUrl: './productsCard.component.scss',
- templateUrl: './productsCard.component.html',
+  templateUrl: './productsCard.component.html',
 })
 export class ProductsComponent {
-
   showDeleteButton = input(false);
 
   private productService = inject(ProductService);
@@ -26,4 +25,3 @@ export class ProductsComponent {
     this.productService.deleteProduct(productId);
   }
 }
-

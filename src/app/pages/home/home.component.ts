@@ -1,5 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ProductsComponent } from '../../shared/products/productsCard.component';
+import { ProductsComponent } from '../products/productsCard.component';
 import { ProductService } from '../products.service';
 import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
 import { ViewEncapsulation } from '@angular/core';
