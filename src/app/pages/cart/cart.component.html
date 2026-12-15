@@ -1,0 +1,24 @@
+<div class="cart-page">
+
+  <h1>YOUR CART</h1>
+  <p>Check your items here!</p>
+
+  @if (cartItems().length > 0) {
+
+    <div class="cart-layout">
+
+      <app-items></app-items>
+
+      <app-cart-summary></app-cart-summary>
+
+    </div>
+
+  } @else {
+    <div class="empty-cart">
+      <h2>No items yet!</h2>
+      <p>Your cart is currently empty.</p>
+      <a routerLink="/categories">Shop Now</a>
+    </div>
+  }
+
+</div>

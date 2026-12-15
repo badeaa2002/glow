@@ -11,7 +11,7 @@ import { FormsModule } from '@angular/forms';
 export class AddNewProduct {
    enteredName = signal('');
   enteredDescription = signal('');
-  enteredPrice = signal('');
+  enteredPrice = signal(0);
   enteredImage = signal('');
   enteredCategory = signal('');
 

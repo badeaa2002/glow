@@ -7,6 +7,9 @@
         <h3>{{ product.name }}</h3>
         <p>{{ product.description }}</p>
         <span>{{ product.price | currency }}</span>
+         <button class="add-cart-btn" (click)="onAddToCart(product)">
+          Add to Cart
+        </button>
 
         @if (
           showDeleteButton() &&

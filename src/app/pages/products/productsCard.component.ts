@@ -25,4 +25,7 @@ export class ProductsComponent {
   onDelete(productId: number) {
     this.productService.deleteProduct(productId);
   }
+  onAddToCart(product: Product) {
+  this.productService.addToCart(product);
+}
 }
