@@ -1,39 +1,35 @@
 <table>
   <thead>
-  <tr>
-    <th colspan="2">Product</th>
-    <th>Price</th>
-    <th>Quantity</th>
-    <th></th>
-  </tr>
-</thead>
+    <tr>
+      <th colspan="2">Product</th>
+      <th>Price</th>
+      <th>Quantity</th>
+      <th></th>
+    </tr>
+  </thead>
 
   <tbody>
     @for (item of cartItems(); track item.id) {
-      <tr>
-        <td>
-          <img [src]="item.image" [alt]="item.name" />
-        </td>
+    <tr>
+      <td>
+        <img [src]="item.image" [alt]="item.name" />
+      </td>
 
-        <td>{{ item.name }}</td>
+      <td>{{ item.name }}</td>
 
-        <td>{{ item.price | currency }}</td>
+      <td>{{ item.price | currency }}</td>
 
-        <td>
-          <input
-            type="number"
-            [value]="item.quantity"
-            (change)="updateCartQuantity(item.id, +$any($event.target).value)"
-            min="1"
-          />
-        </td>
+      <td>
+        <input   min="1" #quantityInput type="number" [value]="item.quantity"
+          (change)="updateCartQuantity(item.id, +quantityInput.value)" />
+      </td>
 
-        <td>
-          <button class="remove-btn" (click)="removeItem(item.id)">
-            Remove
-          </button>
-        </td>
-      </tr>
+      <td>
+        <button class="remove-btn" (click)="removeItem(item.id)">
+          Remove
+        </button>
+      </td>
+    </tr>
     }
   </tbody>
 </table>

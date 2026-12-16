@@ -94,8 +94,6 @@ export class ProductService {
   }
 
   updateQuantity(id: number, quantity: number) {
-    if (quantity < 1) return;
-
     this.cartItems.update((items) =>
       items.map((item) =>
         item.id === id ? { ...item, quantity } : item
