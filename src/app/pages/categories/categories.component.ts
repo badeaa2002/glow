@@ -1,17 +1,17 @@
 import { Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
+
 import { ProductService } from '../products.service';
 import { ProductsComponent } from '../products/productsCard.component';
-import { NgbPagination } from '@ng-bootstrap/ng-bootstrap';
+import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { AuthenticationService } from '../../shared/users/auth.service';
 import { Role } from '../../shared/users/users.model';
 import { AddNewProduct } from './add-new-product/add-new-product.component';
 
 @Component({
-  imports: [ProductsComponent, NgbPagination, AddNewProduct],
+  imports: [ProductsComponent, MatPaginator, AddNewProduct],
   selector: 'app-categories',
   styleUrl: './categories.component.scss',
   templateUrl: './categories.component.html',
-  encapsulation: ViewEncapsulation.None,
 })
 export class CategoriesComponent {
   private productService = inject(ProductService);
@@ -19,43 +19,49 @@ export class CategoriesComponent {
 
   currentUser = this.authService.currentUser;
   Role = Role;
+
   products = this.productService.getProducts();
+
   showAddProduct = signal(false);
 
   onClose() {
     this.showAddProduct.set(false);
   }
+
+  // Pagination
   pageSize = 3;
+  disabled = signal(false);
+  hidePageSize = signal(true);
 
-  // Separate pages for each category
-  skinPage = signal(1);
-  hairPage = signal(1);
-  makeupPage = signal(1);
-
-  // Filter products by category
-  skinProducts = computed(() => this.products().filter((product) => product.category === 'skin'));
-
-  hairProducts = computed(() => this.products().filter((product) => product.category === 'hair'));
-
-  makeupProducts = computed(() =>
-    this.products().filter((product) => product.category === 'makeup'),
-  );
-
-  // Pagination for Skin
-  displayedSkinProducts = computed(() => {
-    const start = (this.skinPage() - 1) * this.pageSize;
-    return this.skinProducts().slice(start, start + this.pageSize);
+  currentPages = signal<Record<string, number>>({
+    skin: 0,
+    hair: 0,
+    makeup: 0,
   });
 
-  // Pagination for Hair
-  displayedHairProducts = computed(() => {
-    const start = (this.hairPage() - 1) * this.pageSize;
-    return this.hairProducts().slice(start, start + this.pageSize);
+  // Categories
+  categories = ['skin', 'hair', 'makeup'];
+
+  // Separate products by category
+  categoryProducts = computed(() => {
+    return this.categories.map((category) => ({
+      name: category,
+      products: this.products().filter((product) => product.category === category),
+    }));
   });
 
-  // Pagination for Makeup
-  displayedMakeupProducts = computed(() => {
-    const start = (this.makeupPage() - 1) * this.pageSize;
-    return this.makeupProducts().slice(start, start + this.pageSize);
-  });
+  // Display products based on current page
+  getDisplayedProducts(products: any[], category: string) {
+    const start = this.currentPages()[category] * this.pageSize;
+
+    return products.slice(start, start + this.pageSize);
+  }
+
+  // Handle pagination
+  handlePageEvent(event: PageEvent, category: string) {
+    this.currentPages.update((pages) => ({
+      ...pages,
+      [category]: event.pageIndex,
+    }));
+  }
 }
