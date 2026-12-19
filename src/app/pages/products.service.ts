@@ -1,4 +1,4 @@
-import { Injectable, signal, computed, inject } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import {  type Newproduct, type Product } from './products-card/product.model';
 
 import { HttpClient } from '@angular/common/http';
