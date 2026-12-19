@@ -1,15 +1,29 @@
-<ngb-carousel [interval]="0">
-  @for (slide of productSlides(); track $index) {
-    <ng-template ngbSlide>
-      <div class="slide-content">
-        @for (product of slide; track product.id) {
-          <app-products
-            [product]="product"
-            [showDeleteButton]="showDeleteButton()"
-            (delete)="onDelete($event)"
-          />
-        }
-      </div>
-    </ng-template>
+
+@for (category of categoryGroups(); track category.name) {
+
+  @if (groupByCategory()) {
+    <h2>{{ category.name }}</h2>
   }
-</ngb-carousel>
+
+  @if (category.products.length > 0) {
+    <ngb-carousel [interval]="0">
+
+      @for (slide of getSlides(category.products); track $index) {
+        <ng-template ngbSlide>
+
+          <div class="slide-content">
+            @for (product of slide; track product.id) {
+              <app-products
+                [product]="product"
+                [showDeleteButton]="showDeleteButton()"
+                (delete)="onDelete($event)"
+              />
+            }
+          </div>
+
+        </ng-template>
+      }
+
+    </ngb-carousel>
+  }
+}

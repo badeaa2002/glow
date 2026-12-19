@@ -1,3 +1,4 @@
+
 @if (
   currentUser()?.role === Role.Admin ||
   currentUser()?.role === Role.Manager
@@ -10,37 +11,13 @@
 }
 
 @if (showAddProduct()) {
-  <app-add-new-product
-    (close)="onClose()"
-    (productAdded)="onProductAdded($event)"
-  />
+ <app-add-new-product
+  (close)="onClose()"
+  (productAdded)="onProductAdded()"
+/>
 }
 
-<section class="category-section">
-  <h2>Skin Care</h2>
- 
-   <app-product-display
-  [productsInput]="skinProducts()"
+<app-product-display
+  [groupByCategory]="true"
   [showDeleteButton]="true"
-  (delete)="onDelete($event)"
 />
-  
-</section>
-
-<section class="category-section">
-  <h2>Makeup</h2>
- <app-product-display
-  [productsInput]="makeupProducts()"
-  [showDeleteButton]="true"
-  (delete)="onDelete($event)"
-/>
-</section>
-
-<section class="category-section">
-  <h2>Hair Care</h2>
- <app-product-display
-  [productsInput]="hairProducts()"
-  [showDeleteButton]="true"
-  (delete)="onDelete($event)"
-/>
-</section>

@@ -1,3 +1,4 @@
+
 import { Component, inject, output, signal } from '@angular/core';
 import { ProductService } from '../../products.service';
 import { FormsModule } from '@angular/forms';
@@ -35,15 +36,17 @@ export class AddNewProduct {
       category: this.enteredCategory(),
     };
 
-  this.productService.addProduct(newProduct).subscribe({
-  next: (response) => {
-    this.productAdded.emit(response.data);
-    this.close.emit();
-  },
-  error: (error) => {
-    console.error('Error adding product:', error);
-  }
-});
-    
+    this.productService.addProduct(newProduct).subscribe({
+      next: response => {
+        this.productService.products.update(products => [
+          ...products,
+          response.data
+        ]);
+
+        this.productAdded.emit(response.data);
+        this.close.emit();
+      },
+      error: error => console.error('Error adding product:', error)
+    });
   }
 }

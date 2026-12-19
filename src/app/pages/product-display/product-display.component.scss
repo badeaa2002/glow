@@ -1,10 +1,17 @@
+
+h2 {
+  text-align: center;
+  margin: 45px 0 25px;
+  color: #8b7868;
+}
+
 :host ::ng-deep ngb-carousel {
   max-width: 1100px;
-  margin: auto;
+  margin: 0 auto 45px;
 }
 
 :host ::ng-deep .carousel-inner {
-  padding: 20px 45px;
+  padding: 49px 45px;
 }
 
 .slide-content {
