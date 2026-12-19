@@ -1,4 +1,5 @@
-import { Component, computed, inject, input } from '@angular/core';
+
+import { Component, computed, inject, input, signal, OnInit, output } from '@angular/core';
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import { ProductService } from '../products.service';
 import { ProductsComponent } from '../products-card/productsCard.component';
@@ -11,31 +12,44 @@ import { Product } from '../products-card/product.model';
   templateUrl: './product-display.component.html',
   styleUrl: './product-display.component.scss'
 })
-export class ProductDisplayComponent {
+export class ProductDisplayComponent implements OnInit {
 
   private productService = inject(ProductService);
-  productsInput = input<Product[] | null>(null);
 
-  products = this.productService.getProducts();
+    ngOnInit() {
+  this.productService.getProducts().subscribe({
+    next: response => {
+      this.allProducts.set(response.data);
+    },
+    error: error => console.error(error)
+  });
+}
+
+  productsInput = input<Product[] | null>(null);
+  allProducts = signal<Product[]>([]);
+
+  products = computed(() =>
+    this.productsInput() ?? this.allProducts()
+  );
 
   showDeleteButton = input(false);
 
-  onAddToCart(product: Product) {
-    this.productService.addToCart(product);
+  delete = output<string>();
+
+
+
+  onDelete(productId: string) {
+    this.delete.emit(productId);
   }
 
-  onDelete(productId: number) {
-    this.productService.deleteProduct(productId);
-  }
   productSlides = computed(() => {
-  const products = this.products();
+    const products = this.products();
+    const slides = [];
 
-  const slides = [];
+    for (let i = 0; i < products.length; i += 3) {
+      slides.push(products.slice(i, i + 3));
+    }
 
-  for (let i = 0; i < products.length; i += 3) {
-    slides.push(products.slice(i, i + 3));
-  }
-
-  return slides;
-});
+    return slides;
+  });
 }

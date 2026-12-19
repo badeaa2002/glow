@@ -1,6 +1,7 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, inject } from '@angular/core';
 import { Product } from './product.model';
 import { Role } from '../../shared/users/users.model';
+import { AuthenticationService } from '../../shared/users/auth.service';
 import { CurrencyPipe } from '@angular/common';
 
 @Component({
@@ -12,12 +13,14 @@ import { CurrencyPipe } from '@angular/common';
 })
 export class ProductsComponent {
 
+  private authService = inject(AuthenticationService);
+
   product = input.required<Product>();
-
   showDeleteButton = input(false);
-  currentUser = input<any>(null);
 
-  delete = output<number>();
+  currentUser = this.authService.currentUser;
+
+  delete = output<string>();
   addToCart = output<Product>();
 
   Role = Role;

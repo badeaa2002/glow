@@ -10,29 +10,37 @@
 }
 
 @if (showAddProduct()) {
-  <app-add-new-product (close)="onClose()" />
+  <app-add-new-product
+    (close)="onClose()"
+    (productAdded)="onProductAdded($event)"
+  />
 }
 
 <section class="category-section">
   <h2>Skin Care</h2>
-  <app-product-display
-    [productsInput]="skinProducts()"
-    [showDeleteButton]="true"
-  />
+ 
+   <app-product-display
+  [productsInput]="skinProducts()"
+  [showDeleteButton]="true"
+  (delete)="onDelete($event)"
+/>
+  
 </section>
 
 <section class="category-section">
   <h2>Makeup</h2>
-  <app-product-display
-    [productsInput]="makeupProducts()"
-    [showDeleteButton]="true"
-  />
+ <app-product-display
+  [productsInput]="makeupProducts()"
+  [showDeleteButton]="true"
+  (delete)="onDelete($event)"
+/>
 </section>
 
 <section class="category-section">
   <h2>Hair Care</h2>
-  <app-product-display
-    [productsInput]="hairProducts()"
-    [showDeleteButton]="true"
-  />
+ <app-product-display
+  [productsInput]="hairProducts()"
+  [showDeleteButton]="true"
+  (delete)="onDelete($event)"
+/>
 </section>

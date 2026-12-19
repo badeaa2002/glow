@@ -1,6 +1,7 @@
 import { Component, inject, output, signal } from '@angular/core';
 import { ProductService } from '../../products.service';
 import { FormsModule } from '@angular/forms';
+import { Product } from '../../products-card/product.model';
 
 @Component({
   imports: [FormsModule],
@@ -9,14 +10,15 @@ import { FormsModule } from '@angular/forms';
   templateUrl: './add-new-product.component.html',
 })
 export class AddNewProduct {
-   enteredName = signal('');
+
+  enteredName = signal('');
   enteredDescription = signal('');
   enteredPrice = signal(0);
   enteredImage = signal('');
   enteredCategory = signal('');
 
   close = output<void>();
-  productAdded = output<void>();
+  productAdded = output<Product>();
 
   private productService = inject(ProductService);
 
@@ -25,15 +27,23 @@ export class AddNewProduct {
   }
 
   onSubmit() {
-    this.productService.addProduct({
+    const newProduct = {
       name: this.enteredName(),
       description: this.enteredDescription(),
       price: this.enteredPrice(),
       image: this.enteredImage(),
       category: this.enteredCategory(),
-    });
+    };
 
-    this.productAdded.emit();
+  this.productService.addProduct(newProduct).subscribe({
+  next: (response) => {
+    this.productAdded.emit(response.data);
     this.close.emit();
+  },
+  error: (error) => {
+    console.error('Error adding product:', error);
+  }
+});
+    
   }
 }

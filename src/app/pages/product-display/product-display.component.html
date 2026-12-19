@@ -1,13 +1,15 @@
-<ngb-carousel>
+<ngb-carousel [interval]="0">
   @for (slide of productSlides(); track $index) {
     <ng-template ngbSlide>
-
       <div class="slide-content">
         @for (product of slide; track product.id) {
-          <app-products [product]="product" />
+          <app-products
+            [product]="product"
+            [showDeleteButton]="showDeleteButton()"
+            (delete)="onDelete($event)"
+          />
         }
       </div>
-
     </ng-template>
   }
 </ngb-carousel>

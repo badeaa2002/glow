@@ -1,5 +1,5 @@
 export type Product = {
-  id: number;
+  id: string;
   name: string;
   price: number;
   description: string;
@@ -16,7 +16,7 @@ export type Newproduct = {
 };
 
 export interface CartItem {
-  id: number;
+  id: string;
   image: string;
   name: string;
   price: number;

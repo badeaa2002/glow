@@ -1,13 +1,6 @@
 
 export const products = [
-  {
-    id: 1,
-    name: 'Vitamin C Serum',
-    description: 'Brightens skin and improves skin tone.',
-    price: 15,
-    image: '/images/vitamin.png',
-    category: 'skin',
-  },
+
   {
     id: 2,
     name: 'Hyaluronic Acid Serum',
