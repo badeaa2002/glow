@@ -1,0 +1,42 @@
+:host ::ng-deep ngb-carousel {
+  max-width: 1100px;
+  margin: auto;
+}
+
+:host ::ng-deep .carousel-inner {
+  padding: 20px 45px;
+}
+
+.slide-content {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+}
+
+.slide-content app-products {
+  flex: 1;
+  min-width: 0;
+}
+
+:host ::ng-deep .carousel-control-prev,
+:host ::ng-deep .carousel-control-next {
+  width: 5%;
+}
+
+:host ::ng-deep .carousel-control-prev-icon,
+:host ::ng-deep .carousel-control-next-icon {
+  background-color: #8d7966;
+  border-radius: 50%;
+  padding: 14px;
+  background-size: 50%;
+}
+
+:host ::ng-deep .carousel-indicators [data-bs-target] {
+  background-color: #9b8068;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: none;
+}

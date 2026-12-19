@@ -29,14 +29,6 @@
 
 
 <main>
-    <div class="products-container">
-        <app-products [products]="displayedProducts()" />
-    </div>
-    <!-- Pagination -->
-    <div class="pagination-wrapper">
-        <mat-paginator (page)="handlePageEvent($event)" [length]="length()" [pageSize]="pageSize()"
-            [disabled]="disabled()" [hidePageSize]="hidePageSize()" [pageIndex]="currentPage()">
-        </mat-paginator>
-    </div>
+  <app-product-display />
 
 </main>

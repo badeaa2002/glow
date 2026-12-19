@@ -1,0 +1,13 @@
+<ngb-carousel>
+  @for (slide of productSlides(); track $index) {
+    <ng-template ngbSlide>
+
+      <div class="slide-content">
+        @for (product of slide; track product.id) {
+          <app-products [product]="product" />
+        }
+      </div>
+
+    </ng-template>
+  }
+</ngb-carousel>

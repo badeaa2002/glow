@@ -1,4 +1,3 @@
-
 @if (
   currentUser()?.role === Role.Admin ||
   currentUser()?.role === Role.Manager
@@ -11,30 +10,29 @@
 }
 
 @if (showAddProduct()) {
-  <app-add-new-product
-    (close)="showAddProduct.set(false)"
+  <app-add-new-product (close)="onClose()" />
+}
+
+<section class="category-section">
+  <h2>Skin Care</h2>
+  <app-product-display
+    [productsInput]="skinProducts()"
+    [showDeleteButton]="true"
   />
-}
+</section>
 
-@for (category of categoryProducts(); track category.name) {
-  <section class="category-section">
-    <h2>{{ category.name }}</h2>
-    <div class="category-products">
-      <app-products
-        [products]="getDisplayedProducts(category.products, category.name)"
-        [showDeleteButton]="true"
-      />
-    </div>
-    <div class="pagination-wrapper">
-      <mat-paginator
-        [length]="category.products.length"
-        [pageSize]="pageSize"
-        [pageIndex]="currentPages()[category.name]"
-        (page)="handlePageEvent($event, category.name)"
-         [disabled]="disabled()" [hidePageSize]="hidePageSize()" 
-      />
-    </div>
+<section class="category-section">
+  <h2>Makeup</h2>
+  <app-product-display
+    [productsInput]="makeupProducts()"
+    [showDeleteButton]="true"
+  />
+</section>
 
-  </section>
-
-}
+<section class="category-section">
+  <h2>Hair Care</h2>
+  <app-product-display
+    [productsInput]="hairProducts()"
+    [showDeleteButton]="true"
+  />
+</section>

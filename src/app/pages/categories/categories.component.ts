@@ -1,14 +1,13 @@
-import { Component, computed, inject, signal, ViewEncapsulation } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 
 import { ProductService } from '../products.service';
-import { ProductsComponent } from '../products/productsCard.component';
-import { MatPaginator, PageEvent } from '@angular/material/paginator';
 import { AuthenticationService } from '../../shared/users/auth.service';
 import { Role } from '../../shared/users/users.model';
 import { AddNewProduct } from './add-new-product/add-new-product.component';
+import { ProductDisplayComponent } from '../product-display/product-display.component';
 
 @Component({
-  imports: [ProductsComponent, MatPaginator, AddNewProduct],
+  imports: [AddNewProduct, ProductDisplayComponent],
   selector: 'app-categories',
   styleUrl: './categories.component.scss',
   templateUrl: './categories.component.html',
@@ -28,40 +27,15 @@ export class CategoriesComponent {
     this.showAddProduct.set(false);
   }
 
-  // Pagination
-  pageSize = 3;
-  disabled = signal(false);
-  hidePageSize = signal(true);
+  skinProducts = computed(() =>
+    this.products().filter(p => p.category === 'Skin Care')
+  );
 
-  currentPages = signal<Record<string, number>>({
-    skin: 0,
-    hair: 0,
-    makeup: 0,
-  });
+  makeupProducts = computed(() =>
+    this.products().filter(p => p.category === 'Makeup')
+  );
 
-  // Categories
-  categories = ['skin', 'hair', 'makeup'];
-
-  // Separate products by category
-  categoryProducts = computed(() => {
-    return this.categories.map((category) => ({
-      name: category,
-      products: this.products().filter((product) => product.category === category),
-    }));
-  });
-
-  // Display products based on current page
-  getDisplayedProducts(products: any[], category: string) {
-    const start = this.currentPages()[category] * this.pageSize;
-
-    return products.slice(start, start + this.pageSize);
-  }
-
-  // Handle pagination
-  handlePageEvent(event: PageEvent, category: string) {
-    this.currentPages.update((pages) => ({
-      ...pages,
-      [category]: event.pageIndex,
-    }));
-  }
+  hairProducts = computed(() =>
+    this.products().filter(p => p.category === 'Hair Care')
+  );
 }

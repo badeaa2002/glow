@@ -1,7 +1,6 @@
-
 import { Injectable, signal, computed } from '@angular/core';
-import { CartItem, type Newproduct, type Product } from './products/product.model';
-import { products } from './products/dummyData';
+import { CartItem, type Newproduct, type Product } from './products-card/product.model';
+import { products } from './products-card/dummyData';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -9,14 +8,10 @@ export class ProductService {
   private products = signal<Product[]>([]);
 
   // Cart
-  private cartItems = signal<CartItem[]>(
-    JSON.parse(localStorage.getItem('cartItems') || '[]')
-  );
+  private cartItems = signal<CartItem[]>(JSON.parse(localStorage.getItem('cartItems') || '[]'));
 
   constructor() {
-    this.products.set(
-      JSON.parse(localStorage.getItem('products') || '[]')
-    );
+    this.products.set(JSON.parse(localStorage.getItem('products') || '[]'));
 
     if (this.products().length === 0) {
       this.products.set(products);
@@ -31,9 +26,7 @@ export class ProductService {
 
   addProduct(productData: Newproduct) {
     const newId =
-      this.products().length > 0
-        ? Math.max(...this.products().map((p) => p.id)) + 1
-        : 1;
+      this.products().length > 0 ? Math.max(...this.products().map((p) => p.id)) + 1 : 1;
 
     const newProduct: Product = {
       id: newId,
@@ -50,9 +43,7 @@ export class ProductService {
   }
 
   deleteProduct(id: number) {
-    this.products.update((products) =>
-      products.filter((product) => product.id !== id)
-    );
+    this.products.update((products) => products.filter((product) => product.id !== id));
 
     this.saveProducts();
   }
@@ -72,9 +63,7 @@ export class ProductService {
 
       if (existingItem) {
         return items.map((item) =>
-          item.id === product.id
-            ? { ...item, quantity: item.quantity + 1 }
-            : item
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item,
         );
       }
 
@@ -95,28 +84,21 @@ export class ProductService {
 
   updateQuantity(id: number, quantity: number) {
     this.cartItems.update((items) =>
-      items.map((item) =>
-        item.id === id ? { ...item, quantity } : item
-      )
+      items.map((item) => (item.id === id ? { ...item, quantity } : item)),
     );
 
     this.saveCart();
   }
 
   removeFromCart(id: number) {
-    this.cartItems.update((items) =>
-      items.filter((item) => item.id !== id)
-    );
+    this.cartItems.update((items) => items.filter((item) => item.id !== id));
 
     this.saveCart();
   }
 
-    // Calculate subtotal automatically
+  // Calculate subtotal automatically
   subtotal = computed(() =>
-    this.cartItems().reduce(
-      (total, item) => total + item.price * item.quantity,
-      0
-    )
+    this.cartItems().reduce((total, item) => total + item.price * item.quantity, 0),
   );
 
   private saveCart() {
