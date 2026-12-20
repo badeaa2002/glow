@@ -5,7 +5,7 @@
     <h2>{{ category.name }}</h2>
   }
 
-  @if (category.products.length > 0) {
+ 
     <ngb-carousel [interval]="0">
 
       @for (slide of getSlides(category.products); track $index) {
@@ -25,5 +25,5 @@
       }
 
     </ngb-carousel>
-  }
+  
 }

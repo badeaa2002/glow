@@ -1,37 +1,29 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { type Newproduct, type Product } from './products-card/product.model';
+import {ApiService} from './api.service'
 
-import { HttpClient } from '@angular/common/http';
 
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
-  private headers = {
-    'x-api-key': 'ae1090c3e0c847f7af132cf7e55de573',
-  };
-  private http = inject(HttpClient);
-
+  private api=inject(ApiService)
   products = signal<Product[]>([]);
 
   getProducts() {
-    return this.http.get<{ data: Product[] }>(
-      'https://api.mockapi.com/products',
-      { headers: this.headers }
+    return this.api.get<{ data: Product[] }>(
+      'products'
     );
   }
 
   addProduct(product: Newproduct) {
-    return this.http.post<{ data: Product }>(
-      'https://api.mockapi.com/products',
-      product,
-      { headers: this.headers }
-    );
+    return this.api.post<{data:Product}>(
+      'products',product
+    )
   }
 
   deleteProduct(id: string) {
-    return this.http.delete(
-      `https://api.mockapi.com/products/${id}`,
-      { headers: this.headers }
+    return this.api.delete<{data:Product}>(
+      `products/${id}`,
     );
   }
 }

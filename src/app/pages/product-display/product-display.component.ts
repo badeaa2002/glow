@@ -29,7 +29,6 @@ export class ProductDisplayComponent implements OnInit {
   groupByCategory = input(false);
   showDeleteButton = input(false);
 
-  delete = output<string>();
 
   ngOnInit() {
     this.productService.getProducts().subscribe({
