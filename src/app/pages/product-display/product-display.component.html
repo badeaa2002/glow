@@ -1,29 +1,23 @@
+@if (category()) {
+  <h2>{{ category() }}</h2>
+}
 
-@for (category of categoryGroups(); track category.name) {
+<ngb-carousel [interval]="0">
 
-  @if (groupByCategory()) {
-    <h2>{{ category.name }}</h2>
+  @for (slide of getSlides(allProducts()); track $index) {
+    <ng-template ngbSlide>
+
+      <div class="slide-content">
+        @for (product of slide; track product.id) {
+          <app-products
+            [product]="product"
+            [showDeleteButton]="showDeleteButton()"
+            (delete)="onDelete($event)"
+          />
+        }
+      </div>
+
+    </ng-template>
   }
 
- 
-    <ngb-carousel [interval]="0">
-
-      @for (slide of getSlides(category.products); track $index) {
-        <ng-template ngbSlide>
-
-          <div class="slide-content">
-            @for (product of slide; track product.id) {
-              <app-products
-                [product]="product"
-                [showDeleteButton]="showDeleteButton()"
-                (delete)="onDelete($event)"
-              />
-            }
-          </div>
-
-        </ng-template>
-      }
-
-    </ngb-carousel>
-  
-}
+</ngb-carousel>

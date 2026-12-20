@@ -1,29 +1,45 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { type Newproduct, type Product } from './products-card/product.model';
-import {ApiService} from './api.service'
-
-
+import { ApiService } from './api.service';
+import { HttpParams } from '@angular/common/http';
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
-  private api=inject(ApiService)
-  products = signal<Product[]>([]);
+  private api = inject(ApiService);
 
-  getProducts() {
-    return this.api.get<{ data: Product[] }>(
-      'products'
-    );
+  products = signal<Product[]>([]);
+  skinProducts = signal<Product[]>([]);
+  makeupProducts = signal<Product[]>([]);
+  hairProducts = signal<Product[]>([]);
+
+  getProducts(category?: string) {
+    if (!category) {
+      return this.api.get<{ data: Product[] }>('products');
+    }
+    const params = new HttpParams().set('category', category);
+    return this.api.getWithParams<{ data: Product[] }>('products', params);
+  }
+
+  getProductsByCategory(category: string) {
+    this.getProducts(category).subscribe({
+      next: (response) => {
+        if (category === 'skin') {
+          this.skinProducts.set(response.data);
+        } else if (category === 'makeup') {
+          this.makeupProducts.set(response.data);
+        } else if (category === 'hair') {
+          this.hairProducts.set(response.data);
+        }
+      },
+      error: (error) => console.error(error),
+    });
   }
 
   addProduct(product: Newproduct) {
-    return this.api.post<{data:Product}>(
-      'products',product
-    )
+    return this.api.post<{ data: Product }>('products', product);
   }
 
   deleteProduct(id: string) {
-    return this.api.delete<{data:Product}>(
-      `products/${id}`,
-    );
+    return this.api.delete<{ data: Product }>(`products/${id}`);
   }
 }

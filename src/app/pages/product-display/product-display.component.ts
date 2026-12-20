@@ -1,11 +1,9 @@
-
 import {
   Component,
-  computed,
   inject,
   input,
-  output,
-  OnInit
+  OnInit,
+  computed
 } from '@angular/core';
 
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
@@ -18,49 +16,47 @@ import { Product } from '../products-card/product.model';
   standalone: true,
   imports: [NgbCarouselModule, ProductsComponent],
   templateUrl: './product-display.component.html',
-  styleUrl: './product-display.component.scss'
+  styleUrl: './product-display.component.scss',
 })
 export class ProductDisplayComponent implements OnInit {
 
   private productService = inject(ProductService);
 
-  allProducts = this.productService.products;
-
-  groupByCategory = input(false);
   showDeleteButton = input(false);
+  category = input<string | null>(null);
 
+  allProducts = computed(() => {
+    const category = this.category();
 
-  ngOnInit() {
-    this.productService.getProducts().subscribe({
-      next: response => {
-        this.productService.products.set(response.data);
-      },
-      error: error => console.error(error)
-    });
-  }
-
-  categoryGroups = computed(() => {
-    const products = this.allProducts();
-
-    if (!this.groupByCategory()) {
-      return [{ name: 'All Products', products }];
+    if (category === 'skin') {
+      return this.productService.skinProducts();
     }
 
-    return [
-      {
-        name: 'Skin Care',
-        products: products.filter(p => p.category === 'skin')
-      },
-      {
-        name: 'Makeup',
-        products: products.filter(p => p.category === 'makeup')
-      },
-      {
-        name: 'Hair Care',
-        products: products.filter(p => p.category === 'hair')
-      }
-    ];
+    if (category === 'makeup') {
+      return this.productService.makeupProducts();
+    }
+
+    if (category === 'hair') {
+      return this.productService.hairProducts();
+    }
+
+    return this.productService.products();
   });
+
+  ngOnInit() {
+    const category = this.category();
+
+    if (category) {
+      this.productService.getProductsByCategory(category);
+    } else {
+      this.productService.getProducts().subscribe({
+        next: response => {
+          this.productService.products.set(response.data);
+        },
+        error: error => console.error(error),
+      });
+    }
+  }
 
   getSlides(products: Product[]) {
     const slides: Product[][] = [];
@@ -78,8 +74,20 @@ export class ProductDisplayComponent implements OnInit {
         this.productService.products.update(products =>
           products.filter(product => product.id !== productId)
         );
+
+        this.productService.skinProducts.update(products =>
+          products.filter(product => product.id !== productId)
+        );
+
+        this.productService.makeupProducts.update(products =>
+          products.filter(product => product.id !== productId)
+        );
+
+        this.productService.hairProducts.update(products =>
+          products.filter(product => product.id !== productId)
+        );
       },
-      error: error => console.error('Error deleting product:', error)
+      error: error => console.error('Error deleting product:', error),
     });
   }
 }

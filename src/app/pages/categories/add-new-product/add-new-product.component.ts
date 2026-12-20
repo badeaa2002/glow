@@ -1,4 +1,3 @@
-
 import { Component, inject, output, signal } from '@angular/core';
 import { ProductService } from '../../products.service';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +10,6 @@ import { Product } from '../../products-card/product.model';
   templateUrl: './add-new-product.component.html',
 })
 export class AddNewProduct {
-
   enteredName = signal('');
   enteredDescription = signal('');
   enteredPrice = signal(0);
@@ -37,16 +35,23 @@ export class AddNewProduct {
     };
 
     this.productService.addProduct(newProduct).subscribe({
-      next: response => {
-        this.productService.products.update(products => [
-          ...products,
-          response.data
-        ]);
+      next: (response) => {
+        const newProduct = response.data;
+
+        this.productService.products.update((products) => [...products, newProduct]);
+
+        if (newProduct.category === 'skin') {
+          this.productService.skinProducts.update((products) => [...products, newProduct]);
+        } else if (newProduct.category === 'makeup') {
+          this.productService.makeupProducts.update((products) => [...products, newProduct]);
+        } else if (newProduct.category === 'hair') {
+          this.productService.hairProducts.update((products) => [...products, newProduct]);
+        }
 
         this.productAdded.emit(response.data);
         this.close.emit();
       },
-      error: error => console.error('Error adding product:', error)
+      error: (error) => console.error('Error adding product:', error),
     });
   }
 }
