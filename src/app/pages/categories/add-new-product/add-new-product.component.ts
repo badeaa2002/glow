@@ -40,13 +40,19 @@ export class AddNewProduct {
 
         this.productService.products.update((products) => [...products, newProduct]);
 
-        const categorySignal = {
-          skin: this.productService.skinProducts,
-          makeup: this.productService.makeupProducts,
-          hair: this.productService.hairProducts,
-        }[newProduct.category];
+        switch (newProduct.category) {
+          case 'skin':
+            this.productService.skinProducts.update((products) => [...products, newProduct]);
+            break;
 
-        categorySignal?.update((products) => [...products, newProduct]);
+          case 'makeup':
+            this.productService.makeupProducts.update((products) => [...products, newProduct]);
+            break;
+
+          case 'hair':
+            this.productService.hairProducts.update((products) => [...products, newProduct]);
+            break;
+        }
 
         this.productAdded.emit(response.data);
         this.close.emit();

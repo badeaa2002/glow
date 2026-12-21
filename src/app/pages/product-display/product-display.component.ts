@@ -36,7 +36,32 @@ export class ProductDisplayComponent implements OnInit {
     }
   }
 
-  allProducts = computed(() => {
+  onDelete(productId: string) {
+    this.productService.deleteProduct(productId).subscribe({
+      next: () => {
+        const removeProduct = (products: Product[]) => products.filter((p) => p.id !== productId);
+
+        switch (this.category()) {
+          case 'skin':
+            this.productService.skinProducts.update(removeProduct);
+            break;
+
+          case 'makeup':
+            this.productService.makeupProducts.update(removeProduct);
+            break;
+
+          case 'hair':
+            this.productService.hairProducts.update(removeProduct);
+            break;
+        }
+
+        this.productService.products.update(removeProduct);
+      },
+      error: (error) => console.error('Error deleting product:', error),
+    });
+  }
+
+    allProducts = computed(() => {
     switch (this.category()) {
       case 'skin':
         return this.productService.skinProducts();
@@ -62,22 +87,4 @@ export class ProductDisplayComponent implements OnInit {
     return slides;
   }
 
-  onDelete(productId: string) {
-    this.productService.deleteProduct(productId).subscribe({
-      next: () => {
-        const removeProduct = (products: Product[]) => products.filter((p) => p.id !== productId);
-
-        const categorySignal = {
-          skin: this.productService.skinProducts,
-          makeup: this.productService.makeupProducts,
-          hair: this.productService.hairProducts,
-        }[this.category()!];
-
-        categorySignal?.update(removeProduct);
-
-        this.productService.products.update(removeProduct);
-      },
-      error: (error) => console.error('Error deleting product:', error),
-    });
-  }
 }
