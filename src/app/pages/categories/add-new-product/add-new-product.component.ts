@@ -40,13 +40,13 @@ export class AddNewProduct {
 
         this.productService.products.update((products) => [...products, newProduct]);
 
-        if (newProduct.category === 'skin') {
-          this.productService.skinProducts.update((products) => [...products, newProduct]);
-        } else if (newProduct.category === 'makeup') {
-          this.productService.makeupProducts.update((products) => [...products, newProduct]);
-        } else if (newProduct.category === 'hair') {
-          this.productService.hairProducts.update((products) => [...products, newProduct]);
-        }
+        const categorySignal = {
+          skin: this.productService.skinProducts,
+          makeup: this.productService.makeupProducts,
+          hair: this.productService.hairProducts,
+        }[newProduct.category];
+
+        categorySignal?.update((products) => [...products, newProduct]);
 
         this.productAdded.emit(response.data);
         this.close.emit();

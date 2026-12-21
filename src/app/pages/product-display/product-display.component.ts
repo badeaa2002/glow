@@ -18,28 +18,8 @@ export class ProductDisplayComponent implements OnInit {
   showDeleteButton = input(false);
   category = input<string | null>(null);
 
-  allProducts = computed(() => {
-    const category = this.category();
-
-    if (category === 'skin') {
-      return this.productService.skinProducts();
-    }
-
-    if (category === 'makeup') {
-      return this.productService.makeupProducts();
-    }
-
-    if (category === 'hair') {
-      return this.productService.hairProducts();
-    }
-
-    return this.productService.products();
-  });
-
   ngOnInit() {
-   
     const category = this.category();
-
     if (category === 'skin') {
       this.productService.getSkinProducts();
     } else if (category === 'makeup') {
@@ -56,6 +36,22 @@ export class ProductDisplayComponent implements OnInit {
     }
   }
 
+  allProducts = computed(() => {
+    switch (this.category()) {
+      case 'skin':
+        return this.productService.skinProducts();
+
+      case 'makeup':
+        return this.productService.makeupProducts();
+
+      case 'hair':
+        return this.productService.hairProducts();
+
+      default:
+        return this.productService.products();
+    }
+  });
+
   getSlides(products: Product[]) {
     const slides: Product[][] = [];
 
@@ -69,25 +65,12 @@ export class ProductDisplayComponent implements OnInit {
   onDelete(productId: string) {
     this.productService.deleteProduct(productId).subscribe({
       next: () => {
-        const category = this.category();
+        const removeProduct = (products: Product[]) => products.filter((p) => p.id !== productId);
 
-        if (category === 'skin') {
-          this.productService.skinProducts.update((products) =>
-            products.filter((p) => p.id !== productId),
-          );
-        } else if (category === 'makeup') {
-          this.productService.makeupProducts.update((products) =>
-            products.filter((p) => p.id !== productId),
-          );
-        } else if (category === 'hair') {
-          this.productService.hairProducts.update((products) =>
-            products.filter((p) => p.id !== productId),
-          );
-        } else {
-          this.productService.products.update((products) =>
-            products.filter((p) => p.id !== productId),
-          );
-        }
+        this.productService.products.update(removeProduct);
+        this.productService.skinProducts.update(removeProduct);
+        this.productService.makeupProducts.update(removeProduct);
+        this.productService.hairProducts.update(removeProduct);
       },
       error: (error) => console.error('Error deleting product:', error),
     });
