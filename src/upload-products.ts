@@ -2,7 +2,7 @@
 import { products } from './app/pages/products-card/dummyData';
 
 const API_URL = 'https://api.mockapi.com/products';
-const API_KEY = 'ae1090c3e0c847f7af132cf7e55de573';
+const API_KEY = 'f089d6c57aad4c61821c00ca3d6f6db4';
 
 async function uploadProducts() {
   // Get existing products

@@ -1,10 +1,4 @@
-import {
-  Component,
-  inject,
-  input,
-  OnInit,
-  computed
-} from '@angular/core';
+import { Component, inject, input, OnInit, computed } from '@angular/core';
 
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import { ProductService } from '../products.service';
@@ -19,7 +13,6 @@ import { Product } from '../products-card/product.model';
   styleUrl: './product-display.component.scss',
 })
 export class ProductDisplayComponent implements OnInit {
-
   private productService = inject(ProductService);
 
   showDeleteButton = input(false);
@@ -44,16 +37,21 @@ export class ProductDisplayComponent implements OnInit {
   });
 
   ngOnInit() {
+   
     const category = this.category();
 
-    if (category) {
-      this.productService.getProductsByCategory(category);
+    if (category === 'skin') {
+      this.productService.getSkinProducts();
+    } else if (category === 'makeup') {
+      this.productService.getMakeupProducts();
+    } else if (category === 'hair') {
+      this.productService.getHairProducts();
     } else {
       this.productService.getProducts().subscribe({
-        next: response => {
+        next: (response) => {
           this.productService.products.set(response.data);
         },
-        error: error => console.error(error),
+        error: (error) => console.error(error),
       });
     }
   }
@@ -71,23 +69,27 @@ export class ProductDisplayComponent implements OnInit {
   onDelete(productId: string) {
     this.productService.deleteProduct(productId).subscribe({
       next: () => {
-        this.productService.products.update(products =>
-          products.filter(product => product.id !== productId)
-        );
+        const category = this.category();
 
-        this.productService.skinProducts.update(products =>
-          products.filter(product => product.id !== productId)
-        );
-
-        this.productService.makeupProducts.update(products =>
-          products.filter(product => product.id !== productId)
-        );
-
-        this.productService.hairProducts.update(products =>
-          products.filter(product => product.id !== productId)
-        );
+        if (category === 'skin') {
+          this.productService.skinProducts.update((products) =>
+            products.filter((p) => p.id !== productId),
+          );
+        } else if (category === 'makeup') {
+          this.productService.makeupProducts.update((products) =>
+            products.filter((p) => p.id !== productId),
+          );
+        } else if (category === 'hair') {
+          this.productService.hairProducts.update((products) =>
+            products.filter((p) => p.id !== productId),
+          );
+        } else {
+          this.productService.products.update((products) =>
+            products.filter((p) => p.id !== productId),
+          );
+        }
       },
-      error: error => console.error('Error deleting product:', error),
+      error: (error) => console.error('Error deleting product:', error),
     });
   }
 }

@@ -9,26 +9,26 @@ export class ApiService {
   private api = environment.apiUrl;
   private http = inject(HttpClient);
   private headers = {
-    'x-api-key': 'ae1090c3e0c847f7af132cf7e55de573',
+    'x-api-key': 'f089d6c57aad4c61821c00ca3d6f6db4',
   };
 
-  get<T>(endpoint: string) {
-    return this.http.get<T>(`${this.api}/${endpoint}`, { headers: this.headers });
+  get<T>(apiURL: string) {
+    return this.http.get<T>(`${this.api}/${apiURL}`, { headers: this.headers });
   }
 
   // GET with params
-  getWithParams<T>(endpoint: string, params: HttpParams) {
-    return this.http.get<T>(`${this.api}/${endpoint}`, {
+  getWithParams<T>(apiURL: string, params: HttpParams) {
+    return this.http.get<T>(`${this.api}/${apiURL}`, {
       headers: this.headers,
       params: params,
     });
   }
   
-  post<T>(endpoint: string, body: any) {
-    return this.http.post<T>(`${this.api}/${endpoint}`, body, { headers: this.headers });
+  post<T>(apiURL: string, body: any) {
+    return this.http.post<T>(`${this.api}/${apiURL}`, body, { headers: this.headers });
   }
 
-  delete<T>(endpoint: string) {
-    return this.http.delete<T>(`${this.api}/${endpoint}`, { headers: this.headers });
+  delete<T>(apiURL: string) {
+    return this.http.delete<T>(`${this.api}/${apiURL}`, { headers: this.headers });
   }
 }

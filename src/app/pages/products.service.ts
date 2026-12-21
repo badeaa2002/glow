@@ -20,21 +20,32 @@ export class ProductService {
     return this.api.getWithParams<{ data: Product[] }>('products', params);
   }
 
-  getProductsByCategory(category: string) {
-    this.getProducts(category).subscribe({
-      next: (response) => {
-        if (category === 'skin') {
-          this.skinProducts.set(response.data);
-        } else if (category === 'makeup') {
-          this.makeupProducts.set(response.data);
-        } else if (category === 'hair') {
-          this.hairProducts.set(response.data);
-        }
-      },
-      error: (error) => console.error(error),
-    });
-  }
+  getSkinProducts() {
+  this.getProducts('skin').subscribe({
+    next: (response) => {
+      this.skinProducts.set(response.data);
+    },
+    error: (error) => console.error(error),
+  });
+}
 
+getMakeupProducts() {
+  this.getProducts('makeup').subscribe({
+    next: (response) => {
+      this.makeupProducts.set(response.data);
+    },
+    error: (error) => console.error(error),
+  });
+}
+
+getHairProducts() {
+  this.getProducts('hair').subscribe({
+    next: (response) => {
+      this.hairProducts.set(response.data);
+    },
+    error: (error) => console.error(error),
+  });
+}
   addProduct(product: Newproduct) {
     return this.api.post<{ data: Product }>('products', product);
   }
