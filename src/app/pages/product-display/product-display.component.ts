@@ -67,10 +67,15 @@ export class ProductDisplayComponent implements OnInit {
       next: () => {
         const removeProduct = (products: Product[]) => products.filter((p) => p.id !== productId);
 
+        const categorySignal = {
+          skin: this.productService.skinProducts,
+          makeup: this.productService.makeupProducts,
+          hair: this.productService.hairProducts,
+        }[this.category()!];
+
+        categorySignal?.update(removeProduct);
+
         this.productService.products.update(removeProduct);
-        this.productService.skinProducts.update(removeProduct);
-        this.productService.makeupProducts.update(removeProduct);
-        this.productService.hairProducts.update(removeProduct);
       },
       error: (error) => console.error('Error deleting product:', error),
     });
