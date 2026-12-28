@@ -29,7 +29,7 @@ export class ProductDisplayComponent implements OnInit {
     } else {
       this.productService.getProducts().subscribe({
         next: (response) => {
-          this.productService.products.set(response.data);
+          this.productService.products.set(response);
         },
         error: (error) => console.error(error),
       });

@@ -36,7 +36,7 @@ export class AddNewProduct {
 
     this.productService.addProduct(newProduct).subscribe({
       next: (response) => {
-        const newProduct = response.data;
+        const newProduct = response;
 
         this.productService.products.update((products) => [...products, newProduct]);
 
@@ -54,7 +54,7 @@ export class AddNewProduct {
             break;
         }
 
-        this.productAdded.emit(response.data);
+        this.productAdded.emit(response);
         this.close.emit();
       },
       error: (error) => console.error('Error adding product:', error),
