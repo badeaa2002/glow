@@ -1,5 +1,5 @@
 import { Component, input, output, inject } from '@angular/core';
-import { Product } from './product.model';
+import { CartItem, Product } from './product.model';
 import { Role } from '../../shared/users/users.model';
 import { AuthenticationService } from '../../shared/users/auth.service';
 import { CurrencyPipe } from '@angular/common';
@@ -21,7 +21,16 @@ export class ProductsComponent {
   currentUser = this.authService.currentUser;
 
   delete = output<string>();
-  addToCart = output<Product>();
+  addToCart = output<CartItem>();
+
+onAddToCart() {
+  const item: CartItem = {
+    ...this.product(),
+    quantity: 1
+  };
+
+  this.addToCart.emit(item);
+}
 
   Role = Role;
 }

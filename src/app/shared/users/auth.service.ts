@@ -2,6 +2,7 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { UserService } from './user.service';
 import { Role, User } from './users.model';
+import { ProductService } from '../../pages/products.service';
 
 @Injectable({
   providedIn: 'root',
@@ -9,8 +10,9 @@ import { Role, User } from './users.model';
 export class AuthenticationService {
 
   private userService = inject(UserService);
-
+ private productService=inject(ProductService)
   currentUser = signal<User | null>(null);
+
 
   constructor() {
     const user = localStorage.getItem('currentUser');
@@ -68,9 +70,11 @@ export class AuthenticationService {
   }
 
   // Logout
-  logout(): void {
-    this.currentUser.set(null);
-    localStorage.removeItem('currentUser');
-  }
+ logout(): void {
+  this.currentUser.set(null);
+  localStorage.removeItem('currentUser');
+
+  this.productService.cartItems.set([]);
+}
 
 }

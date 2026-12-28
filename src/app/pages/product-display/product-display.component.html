@@ -1,23 +1,22 @@
 @if (category()) {
-  <h2>{{ category() }}</h2>
+<h2>{{ category() }}</h2>
 }
 
 <ngb-carousel [interval]="0">
 
   @for (slide of getSlides(allProducts()); track $index) {
-    <ng-template ngbSlide>
+  <ng-template ngbSlide>
 
-      <div class="slide-content">
-        @for (product of slide; track product.id) {
-          <app-products
-            [product]="product"
-            [showDeleteButton]="showDeleteButton()"
-            (delete)="onDelete($event)"
-          />
-        }
-      </div>
+    <div class="slide-content">
+      @for (product of slide; track product.id) {
+      <app-products [product]="product" 
+      (addToCart)="onAddToCart($event)"
+       [showDeleteButton]="showDeleteButton()"
+        (delete)="onDelete($event)" />
+      }
+    </div>
 
-    </ng-template>
+  </ng-template>
   }
 
 </ngb-carousel>

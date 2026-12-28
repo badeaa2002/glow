@@ -9,7 +9,7 @@ export class ApiService {
   private api = environment.apiUrl;
   private http = inject(HttpClient);
 
-
+ //products
   get<T>(apiURL: string) {
     return this.http.get<T>(`${this.api}/${apiURL}`);
   }
@@ -28,4 +28,11 @@ export class ApiService {
   delete<T>(apiURL: string) {
     return this.http.delete<T>(`${this.api}/${apiURL}`);
   }
+
+  put<T>(apiURL: string, body: unknown) {
+  return this.http.put<T>(`${this.api}/${apiURL}`, body);
+}
+
+
+  
 }

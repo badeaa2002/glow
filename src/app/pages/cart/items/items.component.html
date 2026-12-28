@@ -1,4 +1,4 @@
-<!-- <table>
+<table>
   <thead>
     <tr>
       <th colspan="2">Product</th>
@@ -17,19 +17,19 @@
 
       <td>{{ item.name }}</td>
 
-      <td>{{ item.price | currency }}</td>
+      <td>{{ item.price }}</td>
 
       <td>
         <input   min="1" #quantityInput type="number" [value]="item.quantity"
-          (change)="updateCartQuantity(item.id, +quantityInput.value)" />
+         />
       </td>
 
       <td>
-        <button class="remove-btn" (click)="removeItem(item.id)">
+        <button class="remove-btn" (click)="onRemove(item.id)" >
           Remove
         </button>
       </td>
     </tr>
     }
   </tbody>
-</table> -->
+</table>

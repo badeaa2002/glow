@@ -3,7 +3,7 @@ import { Component, inject, input, OnInit, computed } from '@angular/core';
 import { NgbCarouselModule } from '@ng-bootstrap/ng-bootstrap';
 import { ProductService } from '../products.service';
 import { ProductsComponent } from '../products-card/productsCard.component';
-import { Product } from '../products-card/product.model';
+import { CartItem, Product } from '../products-card/product.model';
 
 @Component({
   selector: 'app-product-display',
@@ -60,6 +60,11 @@ export class ProductDisplayComponent implements OnInit {
       error: (error) => console.error('Error deleting product:', error),
     });
   }
+
+//addtocart
+onAddToCart(item: CartItem) {
+  this.productService.addToCart(item);
+}
 
     allProducts = computed(() => {
     switch (this.category()) {

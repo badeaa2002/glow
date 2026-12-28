@@ -1,6 +1,6 @@
 
 import { Injectable, inject, signal } from '@angular/core';
-import { type Newproduct, type Product } from './products-card/product.model';
+import { CartItem, type Newproduct, type Product } from './products-card/product.model';
 import { ApiService } from './api.service';
 import { HttpParams } from '@angular/common/http';
 
@@ -12,6 +12,7 @@ export class ProductService {
   skinProducts = signal<Product[]>([]);
   makeupProducts = signal<Product[]>([]);
   hairProducts = signal<Product[]>([]);
+  cartItems=signal<CartItem[]>([]);
 
   getProducts(category?: string) {
     if (!category) {
@@ -51,4 +52,32 @@ export class ProductService {
   deleteProduct(id: string) {
     return this.api.delete<Product>(`products/${id}`);
   }
+
+ getCartItems() {
+  return this.api.get<CartItem[]>('cart').subscribe({
+    next: (response) => this.cartItems.set(response),
+    error: (error) => console.error(error)
+  });
 }
+
+addToCart(item: CartItem) {
+  return this.api.post<CartItem>('cart', item).subscribe({
+    next: (response) => {
+      this.cartItems.update(items => [...items, response]);
+    },
+    error: (error) => console.error(error)
+  });
+}
+
+removeCartItem(id: string) {
+  return this.api.delete<CartItem>(`cart/${id}`).subscribe({
+    next: () => {
+      this.cartItems.update(items =>
+        items.filter(item => item.id !== id)
+      );
+    },
+    error: error => console.error('Error deleting cart item:', error)
+  });
+}
+}
+
